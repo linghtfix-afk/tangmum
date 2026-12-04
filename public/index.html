@@ -263,6 +263,7 @@
       <div class="footer-about"><a href="#" class="footer-brand" data-view="home" aria-label="TangMum หน้าแรก">Tang<span>Mum.</span></a><p>พื้นที่เล็ก ๆ สำหรับฟังกันอย่างจริงใจ ความคิดเห็นต่างกันได้ โดยยังเคารพกัน</p></div>
       <nav class="footer-links" aria-label="สำรวจ TangMum"><h2>สำรวจ</h2><button type="button" data-feed>หัวข้อทั้งหมด</button><button type="button" data-view="saved">บันทึกไว้</button></nav>
       <nav class="footer-links" aria-label="ร่วมสนทนา"><h2>ร่วมสนทนา</h2><button type="button" data-view="create">ตั้งหัวข้อใหม่</button><button type="button" data-view="about">แนวทางของชุมชน</button></nav>
+      <nav class="footer-links footer-contact" aria-label="ช่องทางติดต่อ"><h2>ติดตามและติดต่อ</h2><a href="https://fastwork.com/user/a5uqgm" target="_blank" rel="noopener noreferrer">Fastwork</a><a href="https://www.facebook.com/wathanyu.chaimongkol" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://github.com/linghtfix-afk/tangmum" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
     </div>
     <div class="footer-bottom">© TangMum v5 — ต่างความคิด ไม่ต่างคุณค่า</div>
   </footer>
@@ -382,7 +383,7 @@
 
       ${intro ? `<p class="post-intro">${escapeHTML(shorten(intro))}</p>` : ''}
       <div class="perspective"><strong>มุมหนึ่ง</strong><p>${escapeHTML(preview)}</p></div><div class="post-bottom">
-        <div class="post-byline"><span class="avatar" aria-hidden="true">T</span><span>โดย ${escapeHTML(post.nickname)}</span><span aria-hidden="true">•</span><span>${Number(post.replyCount)||0} คำตอบ</span></div>
+        <div class="post-byline"><span>โดย ${escapeHTML(post.nickname)}</span><span aria-hidden="true">•</span><span>${Number(post.replyCount)||0} คำตอบ</span></div>
         <div class="post-actions">
           ${starButtonHTML(post)}
           <a class="post-action card-link" href="${escapeHTML(postHref(post.id))}" data-open="${escapeHTML(post.id)}" aria-label="อ่านรายละเอียดหัวข้อ ${escapeHTML(post.title)}">อ่านต่อ <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></a>

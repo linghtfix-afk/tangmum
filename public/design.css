@@ -36,9 +36,6 @@ main{width:100%;max-width:1848px;padding:32px 40px 64px}.view,.subpage{max-width
 @media(min-width:760px){.hero:after{display:none}.hero>div:first-child{max-width:59%}.hero .hero-art{display:block;position:absolute;right:4%;top:50%;width:32%;height:280px;transform:translateY(-50%);pointer-events:none}.hero-art:before{width:94%;height:220px;left:3%;top:28px;background:#ded8fb;border-radius:45% 55% 55% 45%;transform:rotate(-12deg)}.hero-art .bubble{width:72%;height:128px;border-radius:28px;letter-spacing:0;box-shadow:0 12px 25px #39278512}.hero-art .bubble.a{left:0;bottom:18px;background:#4e3cc9;color:#fff;transform:rotate(-8deg);z-index:2}.hero-art .bubble.b{right:0;top:20px;background:#fff;color:#8c7de0;transform:rotate(8deg);z-index:1}.hero-art .bubble:after{opacity:1;bottom:-14px;border-top-width:22px;border-right-width:22px}.hero-art .bubble.a:after{border-top-color:#4e3cc9}.hero-art .bubble.b:after{border-top-color:#fff;left:auto;right:30px;transform:scaleX(-1)}.chat-dots{display:flex;gap:12px;align-items:center;justify-content:center}.chat-dots i{display:block;width:15px;height:15px;background:currentColor;border-radius:50%}}
 @media(min-width:760px) and (max-width:1050px){.hero{padding:36px}.hero h1{font-size:44px}.hero .hero-art{right:3%;height:250px;width:32%}.hero-art .bubble{height:108px;width:84%;border-radius:24px}.hero-art:before{height:190px}.chat-dots{gap:9px}.chat-dots i{width:12px;height:12px}.hero-actions{flex-direction:column;align-items:flex-start}.hero-actions button{min-width:220px}}
 
-/* Independent columns keep short discussions from reserving an entire grid row. */
-@media(min-width:760px){.post-grid,#view-saved .post-grid{display:block;column-count:2;column-gap:24px}.post-grid>.post{display:inline-flex;vertical-align:top;width:100%;height:auto;break-inside:avoid;page-break-inside:avoid;margin:0 0 24px}.post-grid>.empty,.post-grid>[role=status]{column-span:all}}
-
 /* Final refinements preserve the approved layout and component shapes. */
 :root{--text:#25213f;--surface:#fff;--subtle:#efecff;--control-line:#bcb1ed;--danger:#b32636}
 h1,h2,h3{overflow-wrap:anywhere;text-wrap:pretty}.post h3 a{display:block}.post p,.reply p,.detail-body{overflow-wrap:anywhere}.post .post-intro{margin:0 0 12px;line-height:1.75}.post-meta{font-variant-numeric:tabular-nums}.post-byline{line-height:1.6}.post-byline .avatar{flex:none}.post-byline>span:nth-child(2){overflow-wrap:anywhere;min-width:0}.perspective{margin-top:4px}.panel-title .icon{vertical-align:-3px}#view-saved .section-title{margin-bottom:0}#view-saved .section-title p{margin:12px 0 0;line-height:1.7}#savedCount{margin:20px 0 28px}
@@ -47,5 +44,27 @@ h1,h2,h3{overflow-wrap:anywhere;text-wrap:pretty}.post h3 a{display:block}.post 
 @media(max-width:759px){.detail-actions{display:grid;grid-template-columns:1fr 1fr}.detail-actions .post-action{font-size:14px;padding-inline:10px}.detail-actions .icon{width:20px;height:20px}.panel h1{line-height:1.4}.about-principle{gap:12px}.about-principle h2{line-height:1.5}.about-principle p{line-height:1.85}#repliesPanel>.panel-title{font-size:24px}.toast{font-size:14px;line-height:1.6;width:max-content;max-width:calc(100vw - 32px)}.category-chips{margin-bottom:16px}.field :is(input,select){min-height:54px}}
 @media(prefers-reduced-motion:reduce){.category-chips button,.field :is(input,textarea,select){transition:none}.skip-link{transition:none}}
 
+/* Restore compact card heights; keep saved items in left-to-right rows. */
+@media(min-width:760px){#postList{display:block;column-count:2;column-gap:24px}#postList>.post{display:inline-flex;vertical-align:top;width:100%;height:auto;break-inside:avoid;page-break-inside:avoid;margin:0 0 24px}#postList>.empty,#postList>[role=status]{column-span:all}#savedList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:24px}#savedList>.post{height:auto;align-self:start}}
+#view-detail{display:flex;flex-direction:column;gap:24px;align-items:stretch}
+#view-detail>.back{align-self:flex-start;margin:0}
+#view-detail>#detailPanel,#view-detail>#repliesPanel{width:100%;max-width:none;margin:0!important}
+#view-detail>#detailPanel{padding:clamp(24px,4vw,52px)}
+#view-detail .detail-body{max-width:88ch;font-size:clamp(17px,1.35vw,20px);line-height:1.95}
+#view-detail>#repliesPanel{padding:clamp(24px,3.5vw,40px)}
+.hero{background-color:#efecff;background-image:radial-gradient(ellipse at 88% 13%,#fff9 0,transparent 29%),radial-gradient(ellipse at 77% 92%,#ded8fb70 0,transparent 36%),linear-gradient(118deg,#f1efff 0%,#efecff 52%,#eae7ff 100%)}
+.hero-art:after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#9488df 2px,transparent 2.5px);background-size:24px 24px;background-position:4px 4px;mask-image:radial-gradient(ellipse at 88% 16%,#000 0 12%,transparent 13%);opacity:.45;pointer-events:none}
+/* Impeccable polish: give the welcome card a quiet, layered focal halo. */
+.hero{isolation:isolate;box-shadow:0 24px 58px -42px #30247a55,inset 0 1px 0 #ffffffb5;background-image:radial-gradient(ellipse at 86% 16%,#fff9 0,transparent 28%),radial-gradient(ellipse at 82% 86%,#d9d2ff99 0,transparent 40%),linear-gradient(122deg,#f3f1ff 0%,#efedff 51%,#e9e5ff 100%)}
+.hero .hero-art{filter:drop-shadow(0 16px 28px #38268a13)}
+.hero-art .bubble.a{background:linear-gradient(140deg,#5946d5,#4734c4);box-shadow:0 18px 34px #4e3cc933}
+.hero-art .bubble.b{background:linear-gradient(145deg,#fff,#f8f6ff);box-shadow:0 14px 30px #5747a51c}
+@media(max-width:759px){.hero{box-shadow:0 18px 42px -36px #30247a55,inset 0 1px 0 #ffffffb5}}
+.site-footer{background-color:#f2f0fa;background-image:radial-gradient(#d9d4ec 1px,transparent 1px);background-size:22px 22px;background-position:11px 11px}
+.footer-inner{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(130px,.5fr))}
+.footer-contact span{display:flex;align-items:center;min-height:44px;color:#514b65;font-size:14px}
+@media(max-width:759px){.post-grid,#view-saved .post-grid{display:grid;grid-template-columns:1fr}.footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-contact{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap}.footer-contact h2{width:100%;margin-bottom:0}.footer-contact span{min-height:36px}#view-detail{gap:18px}#view-detail>#detailPanel,#view-detail>#repliesPanel{padding:24px 20px}}
+
 /* Route focus moves the reading position without drawing a container-sized ring. */
 .view[tabindex="-1"]:focus,#detailPanel h1[tabindex="-1"]:focus{outline:none}
+.footer-contact a{display:flex;align-items:center;min-height:44px;color:#514b65;font-size:14px;text-decoration:none}.footer-contact a:hover{color:#5041b5;text-decoration:underline;text-underline-offset:4px}@media(max-width:759px){.footer-contact a{min-height:36px}}
