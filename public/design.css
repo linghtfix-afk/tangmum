@@ -68,3 +68,250 @@ h1,h2,h3{overflow-wrap:anywhere;text-wrap:pretty}.post h3 a{display:block}.post 
 /* Route focus moves the reading position without drawing a container-sized ring. */
 .view[tabindex="-1"]:focus,#detailPanel h1[tabindex="-1"]:focus{outline:none}
 .footer-contact a{display:flex;align-items:center;min-height:44px;color:#514b65;font-size:14px;text-decoration:none}.footer-contact a:hover{color:#5041b5;text-decoration:underline;text-underline-offset:4px}@media(max-width:759px){.footer-contact a{min-height:36px}}
+
+/* Account controls extend the existing purple navigation system. */
+.profile-trigger{grid-area:profile;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:8px 13px;border:1px solid #dcd6f5;border-radius:13px;background:#fff;color:var(--deep);font-size:14px;font-weight:700;white-space:nowrap}.profile-trigger:hover{background:#efecff;border-color:#bcb1ed}.profile-trigger .icon{width:21px;height:21px}.account-dialog{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #ddd7f5;border-radius:24px;padding:30px;background:#fff;color:var(--deep);box-shadow:0 24px 70px #1d164a38}.account-dialog::backdrop{background:#1c174c85;backdrop-filter:blur(3px)}.account-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.account-head h2{font-size:28px;line-height:1.25;margin:0}.account-head p{color:var(--muted);line-height:1.6;margin:9px 0 0}.account-close{width:36px;height:36px;border:0;background:#f3f1ff;color:var(--deep);border-radius:10px;font-size:25px;line-height:1}.account-tabs{display:grid;grid-template-columns:1fr 1fr;background:#f2efff;border-radius:12px;padding:4px;margin-top:28px}.account-tabs button{min-height:42px;border:0;border-radius:9px;background:transparent;color:#5c5376;font-weight:700}.account-tabs button.active{background:#fff;color:var(--purple);box-shadow:0 2px 8px #241b5b18}.account-dialog .field{margin-top:20px}.account-dialog .field input{min-height:50px}.account-submit{width:100%;min-height:50px;margin-top:25px}.account-identity{font-size:20px;font-weight:800;margin:26px 0 8px}.account-dialog #accountSignedIn .secondary-btn{margin-top:14px}.resource-link{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 18px;border-radius:13px;background:#eeeaff;color:var(--deep);font-weight:750;text-decoration:none;overflow-wrap:anywhere}.resource-link:hover{background:#e1dcff;text-decoration:underline;text-underline-offset:3px}.edit-btn{background:#fff;color:var(--deep)}#postAccountHint{margin:20px 0 0;color:var(--muted)}
+@media(min-width:760px){.topbar{grid-template-columns:auto 1fr 42px auto auto;grid-template-areas:'brand nav search create profile'}.profile-trigger{justify-self:end}#postForm>.field:nth-child(3){grid-column:1/-1}#postForm>.field:nth-child(4){grid-column:1/-1}}
+@media(max-width:759px){.topbar{grid-template-columns:44px 1fr 44px 44px;gap:7px}.topbar .brand{justify-self:center}.top-nav{grid-column:3}.profile-trigger{grid-column:4;grid-row:1;width:44px;padding:8px}.profile-trigger span{display:none}.account-dialog{padding:24px}.detail-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.resource-link{max-width:100%}}
+
+/* The account action follows the quiet circular icon treatment in the reference. */
+.profile-trigger{display:grid;place-items:center;width:44px;height:44px;min-width:44px;padding:0;border-radius:50%;color:var(--purple);transition:background-color .18s,border-color .18s,transform .18s}.profile-trigger:hover{transform:translateY(-1px)}.profile-trigger .icon{width:23px;height:23px}.profile-trigger:focus-visible{outline-color:#8c7de0}.profile-trigger .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:760px){.topbar{grid-template-columns:auto 1fr 42px 44px;grid-template-areas:'brand nav search profile'}.profile-trigger{justify-self:end}}
+
+/* Navigation: calm segmented control with a clear current destination. */
+@media(min-width:760px){
+  .top-nav{justify-self:center}
+  .nav-list{display:flex;align-items:center;gap:4px;padding:5px;border:1px solid #e7e3f4;border-radius:16px;background:#f0eef8}
+  .nav-list button[data-view="home"],.nav-list button[data-view="saved"],.nav-list button[data-view="about"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 15px;border:0;border-radius:11px;background:transparent;color:#5b5671;font-size:13px;font-weight:700;transition:background-color .18s,color .18s,box-shadow .18s,transform .18s}
+  .nav-list button[data-view="home"] .icon,.nav-list button[data-view="saved"] .icon,.nav-list button[data-view="about"] .icon{display:block;width:17px;height:17px;opacity:.8}
+  .nav-list button[data-view="home"]:hover,.nav-list button[data-view="saved"]:hover,.nav-list button[data-view="about"]:hover{background:#e6e2f5;color:var(--deep)}
+  .nav-list button[data-view="home"].active,.nav-list button[data-view="saved"].active,.nav-list button[data-view="about"].active{background:#fff;color:var(--purple);box-shadow:0 2px 7px #29204a12}
+}
+@media(min-width:760px) and (max-width:1100px){.nav-list button[data-view="home"],.nav-list button[data-view="saved"],.nav-list button[data-view="about"]{padding-inline:11px;gap:6px;font-size:12px}}
+
+/* Keep the two speech bubbles visible on phones, below the hero actions. */
+@media(max-width:759px){
+  .hero .hero-art{display:block;position:relative;inset:auto;width:min(100%,320px);height:104px;margin:18px auto 0;transform:none;filter:none;overflow:visible}
+  .hero-art:before{display:none}
+  .hero-art:after{display:none}
+  .hero-art .bubble{width:42%;height:68px;border-radius:20px;font-size:24px;letter-spacing:3px}
+  .hero-art .bubble.a{left:4%;bottom:4px;top:auto;transform:rotate(-5deg)}
+  .hero-art .bubble.b{right:4%;top:3px;bottom:auto;transform:rotate(5deg)}
+  .hero-art .bubble:after{display:none}
+  .chat-dots{display:flex;align-items:center;justify-content:center;gap:7px}
+  .chat-dots i{display:block;width:8px;height:8px;border-radius:50%;background:currentColor}
+}
+
+/* Recompose the hero as one balanced welcome card on desktop and mobile. */
+.hero{isolation:isolate;overflow:hidden;border:1px solid #e5e0fa;box-shadow:0 18px 42px -34px #30247a44;background:linear-gradient(128deg,#f4f2ff 0%,#efedff 54%,#e8e4ff 100%)}
+.hero>div:first-child{position:relative;z-index:2}
+.hero-note{margin-bottom:20px;box-shadow:0 2px 10px #30247a0a}
+.hero h1{max-width:11ch;margin-bottom:18px;line-height:1.18;letter-spacing:-.035em}
+.hero p{max-width:54ch;margin:0 0 26px;color:#4f496a;line-height:1.75}
+.hero-actions{display:flex;align-items:center;gap:12px}
+.hero-actions button{min-width:180px;min-height:52px}
+.hero-art{isolation:isolate}
+.hero-art .bubble{border:1px solid #ffffffaa}
+.hero-art .bubble.a{background:linear-gradient(145deg,#5b49d6,#4634bf)}
+.hero-art .bubble.b{background:linear-gradient(145deg,#fff,#f5f2ff)}
+@media(min-width:760px){
+  .hero{min-height:420px;padding:54px clamp(44px,6vw,76px);border-radius:30px}
+  .hero>div:first-child{max-width:58%}
+  .hero .hero-art{right:4%;width:34%;height:280px}
+  .hero-art:before{display:none}
+  .hero-art:after{display:none}
+  .hero-art .bubble{width:72%;height:126px;border-radius:28px}
+  .hero-art .bubble.a{left:0;bottom:20px;top:auto}
+  .hero-art .bubble.b{right:0;top:16px;bottom:auto}
+  .hero-art .bubble:after{display:block}
+}
+@media(max-width:759px){
+  .hero{padding:26px 22px 22px;border-radius:24px;min-height:0}
+  .hero>div:first-child{width:100%;max-width:none}
+  .hero-note{margin-bottom:17px;padding:7px 13px;font-size:12px}
+  .hero h1{max-width:12ch;margin-bottom:16px;font-size:clamp(32px,8vw,39px);line-height:1.22}
+  .hero p{margin-bottom:22px;font-size:16px;line-height:1.7}
+  .hero-actions{display:grid;grid-template-columns:1fr;gap:10px}
+  .hero-actions button{width:100%;min-height:50px;min-width:0}
+  .hero .hero-art{height:112px;margin-top:18px}
+  .hero-art .bubble{width:43%;height:72px;border-radius:19px}
+  .hero-art .bubble.a{left:3%;bottom:3px}
+  .hero-art .bubble.b{right:3%;top:2px}
+}
+
+.welcome-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+  min-height: 420px;
+  padding: clamp(32px, 4vw, 48px);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 26px;
+  background: linear-gradient(125deg, #f4f2ff 0%, #f0edff 54%, #e5e0ff 100%);
+  color: #251b6a;
+}
+
+.welcome-copy {
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.welcome-note {
+  display: inline-block;
+  max-width: 100%;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: #5140c7;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.welcome-copy h1 {
+  margin: 25px 0 0;
+  font-size: clamp(2.4rem, 4.3vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -.03em;
+}
+
+.welcome-copy h1 span { color: inherit; }
+
+.welcome-copy p {
+  margin: 25px 0 26px;
+  max-width: 53ch;
+  color: #554e73;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.7;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 16px;
+}
+
+.welcome-actions button {
+  flex: 1 1 0;
+  width: auto;
+  max-width: 234px;
+  min-height: 54px;
+  padding: 12px 18px;
+  border: 1px solid #d5ceff;
+  border-radius: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.welcome-explore { background: #4d3bcc; border-color: #4d3bcc !important; color: #fff; }
+.welcome-explore:hover { background: #3e2eaf; }
+.welcome-start { background: #fff; color: #241b68; }
+.welcome-start:hover { background: #f8f6ff; }
+.welcome-card button:focus-visible { outline: 3px solid #281b7a; outline-offset: 3px; }
+
+.welcome-art {
+  position: relative;
+  justify-self: center;
+  width: 430px;
+  height: 320px;
+  min-width: 0;
+  transform: translateX(-44px);
+}
+
+.welcome-art::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  right: 0;
+  width: 340px;
+  height: 250px;
+  border-radius: 50%;
+  background: #ddd6fa;
+}
+
+.welcome-message {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: 294px;
+  height: 138px;
+  border-radius: 30px;
+}
+
+.welcome-message-first {
+  top: 0;
+  left: 8px;
+  z-index: 2;
+  background: #4d3bcc;
+  color: #fff;
+  box-shadow: 8px 12px 14px #241b6a40;
+  transform: rotate(-8deg);
+}
+
+.welcome-message-second {
+  right: 0;
+  bottom: 2%;
+  z-index: 1;
+  background: #fff;
+  color: #8879e3;
+  box-shadow: 0 12px 28px #4f409126;
+  transform: rotate(8deg);
+}
+
+.welcome-message::after {
+  content: "";
+  position: absolute;
+  bottom: -17px;
+  left: 15%;
+  width: 30px;
+  height: 27px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 42% 100%);
+}
+
+.welcome-message-second::after {
+  left: auto;
+  right: 10%;
+  transform: scaleX(-1);
+}
+
+.welcome-message span {
+  width: 15px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (max-width: 759px) {
+  .welcome-card { display: block; min-height: 0; padding: 28px 23px 26px; border-radius: 24px; }
+  .welcome-note { padding: 7px 13px; font-size: 12px; }
+  .welcome-copy h1 { max-width: 65%; margin-top: 24px; font-size: clamp(2rem, 7vw, 2.65rem); line-height: 1.17; }
+  .welcome-copy p { margin: 26px 0 28px; max-width: 52ch; font-size: 16px; line-height: 1.65; }
+  .welcome-actions { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .welcome-actions button { width: 100%; max-width: none; min-height: 54px; }
+  .welcome-art { position: absolute; top: 28px; right: 6%; width: 40%; height: 160px; transform: translateX(-12px); }
+  .welcome-art::before { top: 8px; right: 0; width: 100%; height: 100%; }
+  .welcome-message-first { display: none; }
+  .welcome-message-second { display: flex; top: 38px; right: auto; bottom: auto; left: 0; width: 88%; height: 72px; border-radius: 20px; transform: rotate(5deg); }
+  .welcome-message-second::after { bottom: -12px; right: 10%; width: 20px; height: 18px; }
+  .welcome-message span { width: 9px; }
+}
+
+@media (min-width: 760px) and (max-width: 900px) {
+  .welcome-art { transform: translateX(-12px) scale(.82); transform-origin: left center; }
+}
+
+@media (max-width: 430px) {
+  .welcome-copy h1 { max-width: 62%; font-size: clamp(1.75rem, 7.8vw, 2.15rem); }
+  .welcome-art { top: 58px; right: 5%; width: 28%; height: 100px; transform: translateX(-16px); }
+  .welcome-art::before { width: 100%; height: 96px; }
+  .welcome-message-second { top: 18px; width: 88%; height: 58px; border-radius: 16px; }
+  .welcome-message span { width: 7px; }
+}
