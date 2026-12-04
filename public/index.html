@@ -181,19 +181,28 @@
         <button type="button" data-view="about"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span>แนวทางของชุมชน</span></button>
       </div>
     </nav>
-    <button class="primary-btn header-create" type="button" data-view="create">ตั้งหัวข้อของคุณ</button>
+    <button class="profile-trigger" id="profileTrigger" type="button" aria-haspopup="dialog" aria-label="เข้าสู่ระบบ"><svg class="icon" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.4-4 3-6 7-6s6.6 2 7 6"/></svg><span id="profileLabel" class="sr-only">เข้าสู่ระบบ</span></button>
     <div class="search-panel" id="searchPanel" hidden><label class="search-label" for="searchInput">ค้นหาบทสนทนา</label><div class="search-control"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="searchInput" type="search" maxlength="90" placeholder="ค้นหาหัวข้อหรือความคิดเห็น..." aria-label="ค้นหาหัวข้อ"><button class="search-clear" type="button" id="searchClear" aria-label="ล้างคำค้น">ล้าง</button></div><p class="search-hint">ค้นจากหัวข้อ ความคิดเห็น หรือชื่อผู้เขียน</p></div>
   </header>
   <main id="main-content" tabindex="-1">
     <section class="view" id="view-home">
-      <div class="hero">
-        <div>
-          <div class="hero-note">พื้นที่เล็ก ๆ สำหรับฟังกันอย่างจริงใจ</div><h1>ต่างความคิด<br>ไม่ต่างคุณค่า</h1>
-          <p>ทุกความคิดเห็นมีเรื่องราวและเหตุผลของตัวเอง มาพูดคุย แลกเปลี่ยน และเข้าใจกันด้วยความเคารพ</p>
-          <div class="hero-actions"><button class="primary-btn" type="button" data-feed>สำรวจบทสนทนา</button><button class="secondary-btn" type="button" data-view="create">ตั้งหัวข้อของคุณ</button></div>
+      <section class="welcome-card" aria-labelledby="welcome-title">
+        <div class="welcome-copy">
+          <span class="welcome-note">พื้นที่เล็ก ๆ สำหรับฟังกันอย่างจริงใจ</span>
+          <h1 id="welcome-title">ต่างความคิด<br><span>ไม่ต่างคุณค่า</span></h1>
+          <p>ทุกความคิดเห็นมีเรื่องราวและเหตุผลของตัวเอง มาพูดคุย แลกเปลี่ยนมุมมอง รับฟังเหตุผลของกันและกัน และเรียนรู้ที่จะเข้าใจกัน แม้จะคิดต่าง</p>
+          <div class="welcome-actions">
+            <button class="welcome-explore" type="button" data-feed>สำรวจบทสนทนา</button>
+            <button class="welcome-start" type="button" data-view="create">ตั้งหัวข้อของคุณ</button>
+          </div>
         </div>
-        <div class="hero-art" aria-hidden="true"><div class="bubble a"><span class="chat-dots"><i></i><i></i><i></i></span></div><div class="bubble b"><span class="chat-dots"><i></i><i></i><i></i></span></div></div>
-      </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="welcome-conversation">
+            <div class="welcome-message welcome-message-first"><span></span><span></span><span></span></div>
+            <div class="welcome-message welcome-message-second"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </section>
       <div class="pillars">
         <article class="pillar">
           <div class="pillar-icon"><svg class="icon"><use href="#i-chat"/></svg></div>
@@ -219,14 +228,15 @@
     </section>
     <section class="view subpage" id="view-create" hidden>
       <div class="panel">
-        <h1>ตั้งหัวข้อของคุณ</h1>
+        <h1 id="postFormHeading">ตั้งหัวข้อของคุณ</h1>
         <p>อยากชวนคนอื่นคิดเรื่องอะไร? ตั้งคำถาม แบ่งปันเหตุผล และชวนพูดคุยอย่างเป็นมิตร</p>
         <form id="postForm">
           <p class="status-error" id="postFormError" role="alert" tabindex="-1" hidden></p>
-          <div class="field"><label for="postName">ชื่อที่แสดง <span class="optional-label">(ไม่บังคับ)</span></label><input id="postName" maxlength="28" placeholder="เว้นว่างเพื่อใช้นามแฝง"></div>
+          <p class="hint" id="postAccountHint">ชื่อผู้เขียนจะใช้ชื่อบัญชีของคุณ</p>
           <div class="field"><label for="postCategory">หมวดหมู่ <span class="required-mark" aria-hidden="true">*</span></label><select id="postCategory" required><option value="">เลือกหมวดหมู่</option><option>สังคม</option><option>การศึกษา</option><option>เทคโนโลยี</option><option>สิ่งแวดล้อม</option><option>ชีวิตประจำวัน</option></select></div>
           <div class="field"><label for="postTitle">หัวข้อที่อยากชวนคุย <span class="required-mark" aria-hidden="true">*</span></label><input id="postTitle" required minlength="8" maxlength="90" placeholder="เช่น AI ควรมีบทบาทในการเรียนมากแค่ไหน?"></div>
           <div class="field"><label for="postBody">ความคิดเห็นหรือเหตุผลของคุณ <span class="required-mark" aria-hidden="true">*</span></label><textarea aria-describedby="postBodyHint" id="postBody" required minlength="20" maxlength="1000" placeholder="ลองบอกมุมมอง เหตุผล หรือคำถามที่อยากให้ทุกคนช่วยกันคิด..."></textarea><span class="hint" id="postBodyHint">20–1,000 ตัวอักษร กรุณาไม่เปิดเผยข้อมูลส่วนบุคคล</span></div>
+          <div class="field"><label for="postLink">ลิงก์เพิ่มเติม <span class="optional-label">(ไม่บังคับ)</span></label><input id="postLink" type="url" inputmode="url" maxlength="500" placeholder="https://example.com/ผลงาน" aria-describedby="postLinkHint"><span class="hint" id="postLinkHint">แสดงเป็นปุ่มเปิดลิงก์ในหน้าหัวข้อ</span></div>
           <div class="field"><label><input type="checkbox" id="postAgree" required style="width:auto;margin-right:6px"> ฉันจะเคารพผู้อื่น ไม่คุกคามหรือเผยแพร่ข้อมูลส่วนตัว</label></div>
           <div class="form-actions"><button type="button" class="secondary-btn" data-view="home">ยกเลิก</button><button class="primary-btn" type="submit" id="postSubmit">เผยแพร่หัวข้อ</button></div>
         </form>
@@ -253,11 +263,12 @@
     <section class="view subpage" id="view-about" hidden>
       <div class="panel"><h1>เกี่ยวกับ TangMum</h1>
         <p><b>TangMum</b> เป็นเว็บไซต์ทดลองสร้างสรรค์เพื่อส่งเสริมการฟังและการแลกเปลี่ยนความคิดเห็นที่แตกต่างอย่างมีเหตุผลและเคารพซึ่งกันและกัน</p>
-<article class="about-principle"><span class="principle-number">1</span><div><h2>ฟังให้จบก่อนตัดสิน</h2><p>ทุกความคิดมีที่มาและเหตุผลของมัน การรับฟังอย่างเคารพอาจทำให้เราเข้าใจกันได้ แม้ความคิดเห็นจะไม่ตรงกัน</p></div></article><article class="about-principle"><span class="principle-number">2</span><div><h2>มองต่างได้ แต่ยังร่วมทางกัน</h2><p>เริ่มต้นจากคำถามและความสงสัย แล้วช่วยกันมองหาจุดร่วมที่สร้างสรรค์</p></div></article><article class="about-principle"><span class="principle-number">3</span><div><h2>แนวทางของชุมชน</h2><p>พูดคุยด้วยเหตุผล ไม่ใช้ถ้อยคำเกลียดชัง ไม่คุกคาม ไม่เผยแพร่ข้อมูลส่วนตัว ไม่ปลอมเป็นผู้อื่น และไม่โพสต์เนื้อหาผิดกฎหมาย ผู้ดูแลสามารถซ่อนข้อความที่ไม่เหมาะสมได้</p></div></article><article class="about-principle"><span class="principle-number">4</span><div><h2>การเก็บข้อมูล</h2><p>ชื่อที่แสดง หัวข้อ และข้อความจะถูกเก็บใน Google Sheets ของผู้ดูแลเพื่อแสดงต่อสาธารณะ ไม่ต้องสมัครสมาชิก รายการบันทึกบันทึกไว้ภายในเบราว์เซอร์ของคุณเท่านั้น</p></div></article>        <p class="small muted">เว็บไซต์ต้นแบบสำหรับโครงงานด้าน Interactive Media และ UI/UX Design</p>
+<article class="about-principle"><span class="principle-number">1</span><div><h2>ฟังให้จบก่อนตัดสิน</h2><p>ทุกความคิดมีที่มาและเหตุผลของมัน การรับฟังอย่างเคารพอาจทำให้เราเข้าใจกันได้ แม้ความคิดเห็นจะไม่ตรงกัน</p></div></article><article class="about-principle"><span class="principle-number">2</span><div><h2>มองต่างได้ แต่ยังร่วมทางกัน</h2><p>เริ่มต้นจากคำถามและความสงสัย แล้วช่วยกันมองหาจุดร่วมที่สร้างสรรค์</p></div></article><article class="about-principle"><span class="principle-number">3</span><div><h2>แนวทางของชุมชน</h2><p>พูดคุยด้วยเหตุผล ไม่ใช้ถ้อยคำเกลียดชัง ไม่คุกคาม ไม่เผยแพร่ข้อมูลส่วนตัว ไม่ปลอมเป็นผู้อื่น และไม่โพสต์เนื้อหาผิดกฎหมาย ผู้ดูแลสามารถซ่อนข้อความที่ไม่เหมาะสมได้</p></div></article><article class="about-principle"><span class="principle-number">4</span><div><h2>การเก็บข้อมูล</h2><p>หัวข้อเดิมเก็บใน Google Sheets และหัวข้อที่สร้างด้วยบัญชีเก็บใน Netlify Blobs รหัสผ่านเก็บแบบแฮช ข้อมูลหัวข้อจะแสดงต่อสาธารณะ ส่วนรายการบันทึกอยู่ในเบราว์เซอร์ของคุณ</p></div></article>        <p class="small muted">เว็บไซต์ต้นแบบสำหรับโครงงานด้าน Interactive Media และ UI/UX Design</p>
         <button class="secondary-btn" data-view="home">กลับหน้าแรก</button>
       </div>
     </section>
   </main>
+  <dialog class="account-dialog" id="accountDialog" aria-labelledby="accountTitle"><div class="account-head"><div><h2 id="accountTitle">ยินดีต้อนรับ</h2><p id="accountIntro">เข้าสู่ระบบเพื่อสร้างและแก้ไขหัวข้อของคุณ</p></div><button type="button" class="account-close" id="accountClose" aria-label="ปิด">×</button></div><div id="accountSignedOut"><div class="account-tabs" role="tablist" aria-label="บัญชี"><button type="button" id="loginTab" class="active" aria-selected="true">เข้าสู่ระบบ</button><button type="button" id="registerTab" aria-selected="false">สมัครบัญชี</button></div><form id="accountForm"><p class="status-error" id="accountError" role="alert" hidden></p><div class="field"><label for="accountName">ชื่อผู้ใช้</label><input id="accountName" autocomplete="username" required minlength="3" maxlength="32"></div><div class="field"><label for="accountPassword">รหัสผ่าน</label><input id="accountPassword" type="password" autocomplete="current-password" required minlength="10" maxlength="128"></div><button class="primary-btn account-submit" id="accountSubmit" type="submit">เข้าสู่ระบบ</button></form></div><div id="accountSignedIn" hidden><p class="account-identity" id="accountIdentity"></p><p class="muted">แก้ไขหัวข้อของคุณได้จากหน้ารายละเอียดของแต่ละหัวข้อ</p><button type="button" class="secondary-btn" id="accountLogout">ออกจากระบบ</button></div></dialog>
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-about"><a href="#" class="footer-brand" data-view="home" aria-label="TangMum หน้าแรก">Tang<span>Mum.</span></a><p>พื้นที่เล็ก ๆ สำหรับฟังกันอย่างจริงใจ ความคิดเห็นต่างกันได้ โดยยังเคารพกัน</p></div>
@@ -273,9 +284,9 @@
 <script>
 (() => {
   'use strict';
-  const API = '/.netlify/functions/api';
+  const API = '/.netlify/functions/community';
   const $ = selector => document.querySelector(selector);
-  const state = {posts: [], active: 'home', currentPost: null, search: '', loading: false, loadError: ''};
+  const state = {posts: [], active: 'home', currentPost: null, search: '', loading: false, loadError: '', user:null, editId:null, accountMode:'login'};
   const views = ['home', 'create', 'saved', 'detail', 'about'];
   const savedKey = 'tangmum_saved_v1';
   let toastTimer;
@@ -327,6 +338,7 @@
   function escapeHTML(value) {
     return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
+  function safeLink(value) { try { const url=new URL(value); return ['https:','http:'].includes(url.protocol) ? url.href : ''; } catch { return ''; } }
   function notify(message) {
     const box = $('#toast'); box.textContent = message; box.hidden = false;
     clearTimeout(toastTimer); toastTimer = setTimeout(() => {box.hidden = true;}, 3800);
@@ -342,6 +354,16 @@
     if (!response.ok || !result.ok) throw new Error(result.error || 'เกิดข้อผิดพลาดกับระบบ');
     return result;
   }
+  function updateAccountUI() {
+    $('#profileLabel').textContent=state.user?.username || 'เข้าสู่ระบบ';
+    $('#profileTrigger').setAttribute('aria-label',state.user ? `โปรไฟล์ ${state.user.username}` : 'เข้าสู่ระบบ');
+    $('#accountSignedOut').hidden=!!state.user;
+    $('#accountSignedIn').hidden=!state.user;
+    $('#accountIdentity').textContent=state.user ? `เข้าสู่ระบบเป็น ${state.user.username}` : '';
+    $('#postAccountHint').textContent=state.user ? `เผยแพร่ในชื่อ ${state.user.username} · คุณแก้ไขหัวข้อของตัวเองได้ภายหลัง` : 'เข้าสู่ระบบก่อนเผยแพร่หัวข้อ';
+  }
+  function showAccount() { updateAccountUI(); $('#accountDialog').showModal(); }
+  function resetPostForm() { state.editId=null;$('#postForm').reset();$('#postFormHeading').textContent='ตั้งหัวข้อของคุณ';$('#postSubmit').textContent='เผยแพร่หัวข้อ'; }
   function switchView(name) {
     if (!views.includes(name)) return;
     const current = document.querySelector('.view:not([hidden])');
@@ -457,9 +479,10 @@
     $('#replyFormError').hidden = true;
     $('#repliesPanel').hidden = false;
     document.title = post.title + ' | TangMum';
-    $('#detailPanel').innerHTML = `<div class="post-meta"><span class="tag" data-category="${escapeHTML(post.category)}">${escapeHTML(post.category)}</span><span>${escapeHTML(post.createdAt)}</span></div>
+    const link=safeLink(post.link);
+    $('#detailPanel').innerHTML = `<div class="post-meta"><span class="tag" data-category="${escapeHTML(post.category)}">${escapeHTML(post.category)}</span><span>${escapeHTML(post.createdAt)}</span>${post.editedAt ? '<span>· แก้ไขแล้ว</span>' : ''}</div>
       <h1>${escapeHTML(post.title)}</h1><div class="muted small">เขียนโดย ${escapeHTML(post.nickname)}</div>
-      <div class="detail-body">${escapeHTML(post.body)}</div><div class="detail-actions">${starButtonHTML(post)}<button type="button" class="post-action share-btn" title="คัดลอกลิงก์" data-share="${escapeHTML(id)}">คัดลอกลิงก์</button></div>`;
+      <div class="detail-body">${escapeHTML(post.body)}</div>${link ? `<a class="resource-link" href="${escapeHTML(link)}" target="_blank" rel="noopener noreferrer">เปิดลิงก์เพิ่มเติม <span aria-hidden="true">↗</span></a>` : ''}<div class="detail-actions">${starButtonHTML(post)}<button type="button" class="post-action share-btn" title="คัดลอกลิงก์" data-share="${escapeHTML(id)}">คัดลอกลิงก์</button>${post.editable ? `<button type="button" class="post-action edit-btn" data-edit="${escapeHTML(id)}">แก้ไขหัวข้อ</button>` : ''}</div>`;
     $('#replyList').innerHTML = '<p class="muted">กำลังโหลดคำตอบ...</p>';
     switchView('detail');
     $('#detailPanel h1').setAttribute('tabindex', '-1');
@@ -476,12 +499,14 @@
     } catch (error) { if (state.currentPost !== id) return; $('#replyList').innerHTML = '<p class="status-error">' + escapeHTML(error.message) + '</p><button type="button" class="secondary-btn" data-retry-replies>ลองโหลดคำตอบอีกครั้ง</button>'; }
   }
   document.addEventListener('click', async event => {
+    const edit=event.target.closest('[data-edit]');
+    if(edit){const post=state.posts.find(p=>p.id===edit.dataset.edit);if(!post?.editable)return;state.editId=post.id;$('#postCategory').value=post.category;$('#postTitle').value=post.title;$('#postBody').value=post.body;$('#postLink').value=post.link||'';$('#postAgree').checked=true;$('#postFormHeading').textContent='แก้ไขหัวข้อ';$('#postSubmit').textContent='บันทึกการแก้ไข';navigateView('create');return;}
     const categoryButton = event.target.closest('[data-category-filter]');
     if (categoryButton) { $('#categoryFilter').value = categoryButton.dataset.categoryFilter; renderPosts(); return; }
     const feedLink = event.target.closest('[data-feed]');
     if (feedLink) {event.preventDefault();closeNav();if (!$('#searchPanel').hidden) closeSearch();if (state.active !== 'home') navigateView('home');requestAnimationFrame(() => $('#feedSection').scrollIntoView({block:'start',behavior:motionEnabled()?'smooth':'auto'}));return;}
     const navigate = event.target.closest('[data-view]');
-    if (navigate) {event.preventDefault();closeNav();if (navigate.dataset.view !== 'home' && !$('#searchPanel').hidden) closeSearch();navigateView(navigate.dataset.view);return;}
+    if (navigate) {event.preventDefault();closeNav();if (navigate.dataset.view !== 'home' && !$('#searchPanel').hidden) closeSearch();if(navigate.dataset.view==='create')resetPostForm();navigateView(navigate.dataset.view);return;}
     if (!event.target.closest('#topNav')) closeNav();
     const open = event.target.closest('[data-open]');
     if (open) {if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;event.preventDefault();await openPost(open.dataset.open);return;}
@@ -541,20 +566,29 @@
   $('#searchClear').addEventListener('click', () => { $('#searchInput').value=''; state.search=''; renderPosts(); $('#searchInput').focus(); });
   $('#searchPanel').addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); closeSearch(); if (state.active !== 'home') navigateView('home'); $('#feedSection').scrollIntoView({block:'start',behavior:motionEnabled()?'smooth':'auto'}); } });
   $('#categoryFilter').addEventListener('change', renderPosts);
+  $('#profileTrigger').addEventListener('click',showAccount);
+  $('#accountClose').addEventListener('click',()=>$('#accountDialog').close());
+  $('#accountDialog').addEventListener('click',event=>{if(event.target===$('#accountDialog'))$('#accountDialog').close();});
+  function setAccountMode(mode){state.accountMode=mode;$('#loginTab').classList.toggle('active',mode==='login');$('#registerTab').classList.toggle('active',mode==='register');$('#loginTab').setAttribute('aria-selected',mode==='login');$('#registerTab').setAttribute('aria-selected',mode==='register');$('#accountTitle').textContent=mode==='login'?'ยินดีต้อนรับ':'สร้างบัญชี';$('#accountSubmit').textContent=mode==='login'?'เข้าสู่ระบบ':'สมัครบัญชี';$('#accountPassword').autocomplete=mode==='login'?'current-password':'new-password';$('#accountError').hidden=true;}
+  $('#loginTab').addEventListener('click',()=>setAccountMode('login'));
+  $('#registerTab').addEventListener('click',()=>setAccountMode('register'));
+  $('#accountForm').addEventListener('submit',async event=>{event.preventDefault();const btn=$('#accountSubmit');btn.disabled=true;$('#accountError').hidden=true;try{const result=await api(state.accountMode,{username:$('#accountName').value,password:$('#accountPassword').value});state.user=result.user;$('#accountPassword').value='';updateAccountUI();$('#accountDialog').close();await loadPosts();notify(state.accountMode==='register'?'สมัครบัญชีแล้ว':'เข้าสู่ระบบแล้ว');}catch(error){$('#accountError').textContent=error.message;$('#accountError').hidden=false;}finally{btn.disabled=false;}});
+  $('#accountLogout').addEventListener('click',async()=>{try{await api('logout');state.user=null;updateAccountUI();$('#accountDialog').close();await loadPosts();notify('ออกจากระบบแล้ว');}catch(error){notify(error.message);}});
   $('#postForm').addEventListener('submit', async event => {
-    event.preventDefault();const btn = $('#postSubmit'); btn.disabled=true;btn.textContent='กำลังส่ง...';
+    event.preventDefault();if(!state.user){showAccount();notify('เข้าสู่ระบบก่อนเผยแพร่หัวข้อ');return;}const btn = $('#postSubmit'); btn.disabled=true;btn.textContent='กำลังส่ง...';
     $('#postFormError').hidden = true;
     try {
-      await api('add', {
-        nickname:$('#postName').value,
+      const result=await api(state.editId?'edit':'add', {
+        postId:state.editId,
         category:$('#postCategory').value,
         title:$('#postTitle').value,
-        body:$('#postBody').value
+        body:$('#postBody').value,
+        link:$('#postLink').value
       });
-      $('#postForm').reset();$('#categoryFilter').value='';$('#searchInput').value='';state.search='';
-      navigateView('home'); await loadPosts(); notify('เผยแพร่หัวข้อเรียบร้อยแล้ว');
+      const wasEditing=!!state.editId;resetPostForm();$('#categoryFilter').value='';$('#searchInput').value='';state.search='';
+      await loadPosts();if(wasEditing)await openPost(result.post.id);else navigateView('home');notify(wasEditing?'บันทึกการแก้ไขแล้ว':'เผยแพร่หัวข้อเรียบร้อยแล้ว');
     } catch (error) {$('#postFormError').textContent = error.message;$('#postFormError').hidden = false;$('#postFormError').focus();notify(error.message);}
-    finally {btn.disabled=false;btn.textContent='เผยแพร่หัวข้อ';}
+    finally {btn.disabled=false;btn.textContent=state.editId?'บันทึกการแก้ไข':'เผยแพร่หัวข้อ';}
   });
   $('#replyForm').addEventListener('submit', async event => {
     event.preventDefault(); if (!state.currentPost) return;
@@ -567,7 +601,7 @@
     finally {btn.disabled=false;btn.textContent='ส่งคำตอบ';}
   });
   window.addEventListener('popstate', applyRoute);
-  loadPosts().then(applyRoute);
+  api('me').then(result=>{state.user=result.user;updateAccountUI();}).catch(()=>updateAccountUI()).finally(()=>loadPosts().then(applyRoute));
 })();
 </script>
 </body>
